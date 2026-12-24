@@ -196,7 +196,7 @@ export default function unlink(wikitext, unlinkThese, ns, isDab) {
 	
 	// Set index articles for names, which should be treated like disambiguation pages, will contain
 	// one of these templates
-	var name_set_index_regex = /\{\{\s*(?:[Gg]iven[ _]name|[Ss]urnames?|[Nn]ickname|[Ff]irst[ _]name|[Ff]orename|[Dd]isambigN(?:ame|m)?)\s*(?:\|.*?)*?\}\}/g;
+	var name_set_index_regex = /\{\{\s*(?:[Gg]iven[ _]name|[Ss]urnames?|[Nn]ickname|[Ff]irst[ _]name|[Ff]orename|[Dd]isambigN(?:ame|m)?)\s*(?:\|[^}]*)*\}\}/g;
 	if ( name_set_index_regex.test(wikitext) ) {
 		isDab = true;
 	}
